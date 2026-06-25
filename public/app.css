@@ -16,6 +16,13 @@ html {
 body {
   margin-bottom: 5rem;
   color: #00344E;
+  font-family: "Manrope", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.page-title, .title-main, .title-secondary, .card-title, .sihgt-title {
+  font-family: "Montserrat", sans-serif;
 }
 
 html, body {
