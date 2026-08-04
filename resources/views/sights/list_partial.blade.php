@@ -6,7 +6,7 @@
 @foreach ($sights as $s)
 <div class="card-container sight-container">
     <div class="card sight-card">
-        <img class="sight-image" src="data:image/jpeg;base64,{{base64_encode($s->image)}}"/>
+        <img class="sight-image" src="data:image/jpeg;base64,{{base64_encode($s->image)}}" alt="{{ $s->name }}" width="500" height="500"/>
         <div class="card-body">
             <div class="row">
                 <a href="{{ route('sights.show',$s->id) }}">{{ $s->name }}</a>

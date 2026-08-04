@@ -10,10 +10,8 @@
 
     var map = L.map('map');
 
-    $('h1').hide();
     $('#list-loading-text').show();
     map.on('load', function(e){
-        $('h1').show();
         $('#list-loading-text').hide();
     });
 

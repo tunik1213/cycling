@@ -38,7 +38,7 @@
 <div class="row sight-container">
     <div class="col-lg-4 col-12 sight-image-container">
         @if(!empty($sight->image))
-            <img class="sight-image" src="{{route('sights.image',$sight->id)}}" alt="Фото {{$sight->name}}">
+            <img class="sight-image" src="{{route('sights.image',$sight->id)}}" alt="Фото {{$sight->name}}" width="500" height="500">
             @if(!empty($sight->license))
                 <div class="license-text">{!! $sight->license !!}</div>
             @endif

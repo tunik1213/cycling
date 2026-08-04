@@ -16,9 +16,6 @@
 
     <div class="container info-block">
         <h1 class="info-block-header">{!! $sightList->title() !!}</h1>
-        <p  id="list-loading-text">
-            <span class="spinner-border spinner-border-sm" role="status"></span>Завантаження мапи...
-        </p>
         @if(!empty($sightList->routeAdd))
         <p>Не вистачає потрiбної локації? Будь-ласка, <a href="{{route('sights.create')}}">додай!</a></p>
         @endif
@@ -42,9 +39,14 @@
         </div>
 
         @if($sightList->isNotEmpty())
-            <div id="map"></div>
+            <div id="map-wrap">
+                <p id="list-loading-text">
+                    <span class="spinner-border spinner-border-sm" role="status"></span>Завантаження мапи...
+                </p>
+                <div id="map"></div>
+            </div>
             <div id="map-preview" class="container"></div>
-        @endif        
+        @endif
 
         <div class="row">
             <div class="col-xl-2 col-lg-3 desktop" id="info-block-sidebar">

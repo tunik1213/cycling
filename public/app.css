@@ -336,9 +336,18 @@ img.marker-preview {
 /* Custom page CSS
 -------------------------------------------------- */
 /* Not required for template or sticky footer method. */
+#map-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
 #map {
   height: 40vh;
   margin-bottom: 1rem;
+}
+
+#map-wrap #map {
+  margin-bottom: 0;
 }
 
 #map, #desktop-map, #mobile-map {
@@ -435,9 +444,13 @@ a.navbar-brand {
 }
 
 .sight-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
   max-height: 20rem;
-  min-height: 10rem;
   border: 1px solid lightgray;
+  background-color: #e8eef0;
 }
 
 .user-card .card-title {
@@ -703,6 +716,15 @@ ul#login-btn-dop-info {
 }
 
 /* sight */
+.sight-image-container img.sight-image {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background-color: #e8eef0;
+}
+
 img.sight-image {
   max-width: 100%;
   min-width: 100%;
@@ -789,7 +811,17 @@ img.sight-image {
 
 #list-loading-text {
   display: none;
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.35rem 0.75rem;
   font-size: larger;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 0.25rem;
+  pointer-events: none;
 }
 
 .buttons-container {
