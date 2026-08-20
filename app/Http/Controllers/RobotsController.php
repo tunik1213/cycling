@@ -32,6 +32,7 @@ class RobotsController extends Controller
         foreach ($disallows->unique()->sort()->values() as $path) {
             $lines[] = 'Disallow: ' . $path;
         }
+        $lines[] = 'Sitemap: ' . url('/sitemap.xml');
 
         return response(implode("\n", $lines) . "\n", 200, [
             'Content-Type' => 'text/plain',
