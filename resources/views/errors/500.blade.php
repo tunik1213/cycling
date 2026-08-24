@@ -1,10 +1,16 @@
 @php // отправим уведомление разработчику
-	$dev = App\Models\User::find(1);
-	$userId = Auth::user()->id ?? null;
-	$text = 'Error 500! Check logs! 
+	try {
+		$dev = App\Models\User::find(1);
+		if ($dev) {
+			$userId = Auth::user()->id ?? null;
+			$text = 'Error 500! Check logs! 
 	UserID='.$userId.'
 	Current URL='.url()->current();
-	$dev->notify(new App\Notifications\CommonNotification($text));
+			$dev->notify(new App\Notifications\CommonNotification($text));
+		}
+	} catch (\Throwable $e) {
+		\Log::error('Failed to notify developer about 500 error: '.$e->getMessage());
+	}
 @endphp
 
 @extends('layout')

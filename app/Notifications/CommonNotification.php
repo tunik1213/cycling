@@ -19,11 +19,11 @@ class CommonNotification extends Notification
      *
      * @return void
      */
-    public function __construct($text, $image = null, $class = null)
+    public function __construct($text, $image = null, $class = '')
     {
         $this->text = $text;
         $this->image = $image;
-        $this->class = $class;
+        $this->class = $class ?? '';
     }
 
     /**
