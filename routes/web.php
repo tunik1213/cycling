@@ -100,13 +100,13 @@ Route::post('/postVisitsAWS', [VisitController::class,'postVisitsAWS']);
 
 Route::get('/routes/list',[RouteController::class,'list'])->name('routes.list');
 Route::get('/routes/new',[RouteController::class,'new'])->name('routes.new');
-Route::get('/routes/edit/{id?}',[RouteController::class,'edit'])->name('routes.edit');
-Route::get('/routes/publish/{id?}',[RouteController::class,'publish'])->name('routes.publish');
-Route::get('/routes/mergeActivity/{activity_id?}',[RouteController::class,'mergeActivity'])->name('routes.mergeActivity');
-Route::post('routes/update/{id?}',[RouteController::class,'update'])->name('routes.update');
+Route::get('/routes/edit/{id?}',[RouteController::class,'edit'])->name('routes.edit')->whereNumber('id');
+Route::get('/routes/publish/{id?}',[RouteController::class,'publish'])->name('routes.publish')->whereNumber('id');
+Route::get('/routes/mergeActivity/{activity_id?}',[RouteController::class,'mergeActivity'])->name('routes.mergeActivity')->whereNumber('activity_id');
+Route::post('routes/update/{id?}',[RouteController::class,'update'])->name('routes.update')->whereNumber('id');
 route::get('/routes/addSight/',[RouteController::class,'addSight'])->name('ajax.addToRoute');
-Route::get('/routes/{id}/{type}', [RouteController::class, 'getImage'])->name('routes.image');
-Route::get('/routes/{id}',[RouteController::class,'show'])->name('routes.show');
+Route::get('/routes/{id}/{type}', [RouteController::class, 'getImage'])->name('routes.image')->whereNumber('id');
+Route::get('/routes/{id}',[RouteController::class,'show'])->name('routes.show')->whereNumber('id');
 
 Route::get('/feedback/new',[FeedbackController::class,'new'])->name('feedback.new');
 Route::post('/feedback/create',[FeedbackController::class,'create'])->name('feedback.create');
