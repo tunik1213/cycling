@@ -59,15 +59,15 @@ Route::get('/crontab/checkInvites',[CrontabController::class,'checkInvites'])->n
 Route::get('/crontab/weekly',[CrontabController::class,'weekly'])->middleware('localhost');
 
 Route::get('/home', [UserController::class, 'home'])->name('home');
-Route::get('/user/getAvatarImage/{id?}', [UserController::class, 'getAvatarImage'])->name('userAvatar');
+Route::get('/user/getAvatarImage/{id?}', [UserController::class, 'getAvatarImage'])->name('userAvatar')->whereNumber('id');
 Route::get('/user/list', [UserController::class, 'list'])->name('users.list');
 Route::get('/authors/list', [UserController::class, 'authors'])->name('authors.list');
-Route::get('/user/{id?}', [UserController::class, 'profile'])->name('userProfile');
+Route::get('/user/{id?}', [UserController::class, 'profile'])->name('userProfile')->whereNumber('id');
 Route::get('/sights/list', [SightController::class, 'list'])->name('sights.list');
 Route::post('/sights/massUpdate', [SightController::class, 'massUpdate']);
 
 Route::get('/activities', [ActivityController::class, 'list'])->name('activities');
-Route::get('/activity/{id}', [ActivityController::class, 'show'])->name('activity');
+Route::get('/activity/{id}', [ActivityController::class, 'show'])->name('activity')->whereNumber('id');
 
 Route::get('/areas/list', [AreaController::class,'list'])->name('areas.list');
 Route::resource('areas', AreaController::class);
